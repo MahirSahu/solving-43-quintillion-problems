@@ -104,7 +104,8 @@ def benchmark_solvers(max_depth=5):
     print("-" * 69)
 
     for depth in range(1, max_depth + 1):
-        scrambled = generate_scramble(depth)
+        scramble = generate_scramble(depth)
+        scrambled = apply_algorithm(get_solved_cube(), scramble)
 
         start = time.perf_counter()
         bfs_solution = bfs_solve(scrambled, max_depth=depth)
